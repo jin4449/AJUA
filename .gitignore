@@ -1,0 +1,71 @@
+# =========================================
+# AJUA PROJECT - Secure .gitignore Template
+# (Hardhat + Tron + Node + GitHub Actions)
+# =========================================
+
+# 🔒 Environment & Secrets
+.env
+.env.*
+*.pem
+*.key
+*.secret
+*.cert
+
+# 📦 Node dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# 🧱 Hardhat build artifacts
+artifacts/
+cache/
+coverage/
+typechain/
+typechain-types/
+
+# 🧪 Test outputs
+coverage.json
+test-results/
+*.log
+
+# ⚙️ Config backups or temporary files
+temp/
+tmp/
+*.tmp
+*.bak
+*.old
+.DS_Store
+Thumbs.db
+
+# 🧰 IDE / OS junk
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+*.swm
+
+# 🚀 GitHub Actions runtime caches
+.github/workflows/*.tmp
+.github/workflows/*.bak
+
+# 🧩 Deployment logs
+deployments/
+logs/
+*.pid
+
+# 🧾 System-level ignores
+*.orig
+*.rej
+*.out
+*.err
+
+# =========================================
+# ✅ Notes:
+# - .env: contains private key and API secrets (NEVER upload)
+# - artifacts, cache: Hardhat build outputs
+# - node_modules: massive dependency folder
+# - temp/logs: runtime only
+# =========================================

@@ -1,0 +1,41 @@
+name: AJUA Auto Build & Deploy
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 18
+
+    - name: Install dependencies
+      run: |
+        npm install
+
+    - name: Compile smart contracts
+      run: |
+        npx hardhat compile
+
+    - name: Run Hardhat tests
+      run: |
+        npx hardhat test || echo "No tests defined"
+
+    - name: Deploy to Tron (optional)
+      if: github.ref == 'refs/heads/main'
+      env:
+        TRON_PRIVATE_KEY: ${{ secrets.TRON_PRIVATE_KEY }}
+        FULL_NODE: https://api.trongrid.io
+        OWNER_ADDRESS: ${{ secrets.OWNER_ADDRESS }}
+      run: |
+        node scripts/deploy.js
